@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  netbox-discovery:
+    build: .
+    image: netbox-device-discovery:latest
+    environment:
+      - NETBOX_URL=${NETBOX_URL}
+      - NETBOX_TOKEN=${NETBOX_TOKEN}
+      - NETBOX_VERIFY_SSL=${NETBOX_VERIFY_SSL:-true}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    volumes:
+      - ./logs:/app/logs
+    command: ["--help"]  # Override this when running
+    
+  # Example service for scanning NetBox prefixes
+  scan-prefixes:
+    extends: netbox-discovery
+    command: ["--scan-netbox-prefixes", "--log-level", "INFO"]
+    
+  # Example service for scanning specific ranges
+  scan-ranges:
+    extends: netbox-discovery
+    command: ["--ranges", "192.168.1.0/24", "10.0.0.0/24"]
