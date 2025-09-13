@@ -21,17 +21,17 @@ The easiest way to run NetBox Device Discovery is using the pre-built Docker ima
 
 ```bash
 # Pull the latest image
-docker pull ghcr.io/your-github-username/netbox-device-discovery:latest
+docker pull ghcr.io/langerma/netbox-device-discovery:latest
 
 # Run with environment variables
 docker run --rm \
   -e NETBOX_URL="https://your-netbox-instance.com" \
   -e NETBOX_TOKEN="your-netbox-api-token" \
-  ghcr.io/your-github-username/netbox-device-discovery:latest --scan-netbox-prefixes
+  ghcr.io/langerma/netbox-device-discovery:latest --scan-netbox-prefixes
 
 # Run with command line arguments
 docker run --rm \
-  ghcr.io/your-github-username/netbox-device-discovery:latest \
+  ghcr.io/langerma/netbox-device-discovery:latest \
   --netbox-url https://netbox.example.com \
   --netbox-token YOUR_TOKEN \
   --ranges "192.168.1.0/24"
@@ -40,7 +40,7 @@ docker run --rm \
 docker run --rm --cap-add=NET_RAW --cap-add=NET_ADMIN \
   -e NETBOX_URL="https://your-netbox-instance.com" \
   -e NETBOX_TOKEN="your-netbox-api-token" \
-  ghcr.io/your-github-username/netbox-device-discovery:latest --scan-netbox-prefixes
+  ghcr.io/langerma/netbox-device-discovery:latest --scan-netbox-prefixes
 ```
 
 ### Using Docker Compose (Local Development)
@@ -125,7 +125,7 @@ export CACHE_FILE="~/.netbox-discovery/cache.pkl"
 **Using Docker:**
 ```bash
 # Scan specific network ranges
-docker run --rm ghcr.io/your-github-username/netbox-device-discovery:latest \
+docker run --rm ghcr.io/langerma/netbox-device-discovery:latest \
   --netbox-url https://netbox.example.com \
   --netbox-token YOUR_TOKEN \
   --ranges "192.168.1.0/24" "10.0.0.0/16"
@@ -134,16 +134,16 @@ docker run --rm ghcr.io/your-github-username/netbox-device-discovery:latest \
 docker run --rm \
   -e NETBOX_URL="https://netbox.example.com" \
   -e NETBOX_TOKEN="your-token-here" \
-  ghcr.io/your-github-username/netbox-device-discovery:latest --scan-netbox-ips
+  ghcr.io/langerma/netbox-device-discovery:latest --scan-netbox-ips
 
 # Automatically scan all network prefixes defined in NetBox
 docker run --rm \
   -e NETBOX_URL="https://netbox.example.com" \
   -e NETBOX_TOKEN="your-token-here" \
-  ghcr.io/your-github-username/netbox-device-discovery:latest --scan-netbox-prefixes
+  ghcr.io/langerma/netbox-device-discovery:latest --scan-netbox-prefixes
 
 # Dry run to preview discoveries
-docker run --rm ghcr.io/your-github-username/netbox-device-discovery:latest \
+docker run --rm ghcr.io/langerma/netbox-device-discovery:latest \
   --netbox-url https://netbox.example.com \
   --netbox-token YOUR_TOKEN \
   --ranges "192.168.1.0/24" --dry-run
@@ -185,32 +185,32 @@ python netbox_discovery.py --ranges "192.168.1.0/24"
 **Using Docker:**
 ```bash
 # Custom port scanning
-docker run --rm ghcr.io/your-github-username/netbox-device-discovery:latest \
+docker run --rm ghcr.io/langerma/netbox-device-discovery:latest \
   --netbox-url https://netbox.example.com --netbox-token YOUR_TOKEN \
   --ranges "192.168.1.0/24" --ports "22,80,443,3389"
 
 # Custom site name
-docker run --rm ghcr.io/your-github-username/netbox-device-discovery:latest \
+docker run --rm ghcr.io/langerma/netbox-device-discovery:latest \
   --netbox-url https://netbox.example.com --netbox-token YOUR_TOKEN \
   --ranges "192.168.1.0/24" --site "Data Center 1"
 
 # Debug logging with file output (mount volume for log file)
-docker run --rm -v $(pwd)/logs:/app/logs ghcr.io/your-github-username/netbox-device-discovery:latest \
+docker run --rm -v $(pwd)/logs:/app/logs ghcr.io/langerma/netbox-device-discovery:latest \
   --netbox-url https://netbox.example.com --netbox-token YOUR_TOKEN \
   --ranges "192.168.1.0/24" --log-level DEBUG --log-file /app/logs/discovery.log
 
 # JSON output format
-docker run --rm ghcr.io/your-github-username/netbox-device-discovery:latest \
+docker run --rm ghcr.io/langerma/netbox-device-discovery:latest \
   --netbox-url https://netbox.example.com --netbox-token YOUR_TOKEN \
   --ranges "192.168.1.0/24" --output-format json
 
 # Use privileged scanning with network capabilities
-docker run --rm --cap-add=NET_RAW --cap-add=NET_ADMIN ghcr.io/your-github-username/netbox-device-discovery:latest \
+docker run --rm --cap-add=NET_RAW --cap-add=NET_ADMIN ghcr.io/langerma/netbox-device-discovery:latest \
   --netbox-url https://netbox.example.com --netbox-token YOUR_TOKEN \
   --ranges "192.168.1.0/24"
 
 # Use custom cache file location (mount volume for persistence)
-docker run --rm -v $(pwd)/cache:/app/cache ghcr.io/your-github-username/netbox-device-discovery:latest \
+docker run --rm -v $(pwd)/cache:/app/cache ghcr.io/langerma/netbox-device-discovery:latest \
   --netbox-url https://netbox.example.com --netbox-token YOUR_TOKEN \
   --ranges "192.168.1.0/24" --cache-file /app/cache/discovery.pkl
 ```
@@ -271,7 +271,7 @@ poetry run netbox-discovery --clear-cache --cache-file ./my-cache.pkl
 
 # Docker with persistent cache volume
 docker run --rm -v netbox-cache:/app/.cache \
-  ghcr.io/your-github-username/netbox-device-discovery:latest \
+  ghcr.io/langerma/netbox-device-discovery:latest \
   --cache-file /app/.cache/discovery.pkl \
   --ranges "192.168.1.0/24"
 ```
@@ -335,7 +335,7 @@ Enable debug logging for detailed information:
 # Debug with volume mount for log files
 docker run --rm -v $(pwd)/logs:/app/logs \
   --cap-add=NET_RAW --cap-add=NET_ADMIN \
-  ghcr.io/your-github-username/netbox-device-discovery:latest \
+  ghcr.io/langerma/netbox-device-discovery:latest \
   --netbox-url https://netbox.example.com \
   --netbox-token YOUR_TOKEN \
   --ranges "192.168.1.0/24" \
